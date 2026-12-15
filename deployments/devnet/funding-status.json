@@ -3,7 +3,7 @@
   "network": "devnet",
   "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
   "wallet": "8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc",
-  "balanceLamports": 0,
+  "balanceLamports": 4998689775,
   "rpcAirdrop": {
     "success": false,
     "error": "410 Gone:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 410, \"message\":\"The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com\"}, \"id\": \"2e6d7cde-2859-460c-a191-790d3bce0a74\" } \r\n"
@@ -24,7 +24,10 @@
       "observedBalanceLamports": 0
     }
   },
-  "nextStep": "The technical wallet still needs initial test SOL. CLI RPC funding and PoW bootstrap were already verified unavailable. Token creation must wait for funding; local SOL cannot fund public Devnet.",
+  "nextStep": "Metadata, explicit-authorized mint revocation and 100 test USDC before public pool creation.",
   "mainnetTransactionsSent": false,
-  "localnetAlternative": "Successful separate local validator; 100 local SOL funded and 10000 VUNIT minted. See deployments/localnet/verification.json."
+  "localnetAlternative": "Successful separate local validator; 100 local SOL funded and 10000 VUNIT minted. See deployments/localnet/verification.json.",
+  "fundingResolved": true,
+  "fundingSource": "User-reported 5 SOL devnet airdrop; balance verified before token creation",
+  "historicalDiagnosticsNote": "RPC and PoW errors below describe earlier attempts before user funding."
 }

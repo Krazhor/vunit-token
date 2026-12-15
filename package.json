@@ -46,7 +46,8 @@
     "devnet:pow:mine": "bash scripts/devnet-pow.sh mine",
     "localnet:usdc:create": "tsx scripts/cli.ts localnet:usdc:create",
     "test:localnet:swaps": "tsx scripts/localnet-swap-check.ts --network localnet",
-    "localnet:pool:create": "tsx scripts/cli.ts pool:create --network localnet --allow-local-mint-authority"
+    "localnet:pool:create": "tsx scripts/cli.ts pool:create --network localnet --allow-local-mint-authority",
+    "devnet:verify": "tsx scripts/devnet-verify.ts --network devnet"
   },
   "keywords": [],
   "author": "",

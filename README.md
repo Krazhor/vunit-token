@@ -8,7 +8,7 @@ Venezuela Unida ($VUNIT) is an independent digital token inspired by Venezuelan 
 
 ## Current status
 
-Implementation and local tests exist. **The token and pool have not been deployed or verified on Devnet.** The official RPC faucet returned HTTP 410 and directed funding to https://faucet.solana.com. The technical wallet has zero SOL. A separate Localnet CPMM pool has been verified with 1,000 VUNIT + 100 MOCK-USDC; it is not a public launch. The final logo, persistent metadata URI and explicit authority-revocation authorization remain pending. The production Phantom public address has been recorded; no private key was imported. See [STATUS.md](docs/STATUS.md).
+**Public Devnet mint and issuance are verified:** `HLurmfCZN1vqZoU48mEganGKSFyoXjdDRH9YRycxvm8t`, 10,000 tokens, nine decimals and no freeze authority. The founder technical wallet holds the initial supply. Mint authority remains present, metadata is pending, and no public pool exists. A separate Localnet CPMM fixture has been verified with 1,000 VUNIT + 100 MOCK-USDC. See [STATUS.md](docs/STATUS.md) and [Devnet evidence](deployments/devnet/verification.json).
 
 ## Token configuration
 

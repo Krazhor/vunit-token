@@ -53,7 +53,7 @@ refresh.addEventListener('click',async()=>{
   $('devnet-balance').textContent=exactAmount(balance.value,9)+' SOL de Devnet';
   $('devnet-supply').textContent=supplyText;
   $('devnet-checked').textContent=date(new Date().toISOString());
-  message(balance.value===0?'Conexión a Devnet verificada. La wallet técnica no tiene SOL de prueba; el despliegue continúa pendiente.':'Conexión a Devnet verificada. Saldo consultado; esto no crea ni despliega el token.','success');
+  message(balance.value===0?'Conexión a Devnet verificada. La wallet técnica no tiene SOL de prueba.':'Conexión a Devnet verificada. Saldo y estado consultados; esta acción no envía transacciones.','success');
  }catch(error){
   $('devnet-balance').textContent='No disponible';$('devnet-checked').textContent='La última consulta falló';
   if(report.devnet.mint)$('devnet-supply').textContent='No disponible';
@@ -71,6 +71,7 @@ async function load(){
   if(report.devnet.mint&&!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(report.devnet.mint))throw Error('Dirección mint inválida en el informe.');
   $('devnet-wallet').textContent=report.devnet.wallet;
   $('devnet-mint').textContent=report.devnet.mint||'Despliegue pendiente';
+  $('devnet-supply').textContent=report.devnet.mint?'Sin consultar':'No emitido';
   const explorer=$('devnet-explorer');explorer.href=`https://explorer.solana.com/address/${report.devnet.wallet}?cluster=devnet`;explorer.hidden=false;
   const local=report.localnet;
   if(local){

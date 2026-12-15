@@ -44,3 +44,6 @@ To update the existing Cloudflare site, upload web/artifacts/vunit-web.zip as a 
 
 
 The archived Localnet view now includes the verified CPMM pool: exact VUNIT/MOCK-USDC reserves, founder VUNIT balance, LP token receipt, LP share using the protocol accounting denominator, fee rate, unlocked-liquidity disclosure and a non-broadcast swap simulation. MOCK-USDC is explicitly labelled as a local, non-Circle asset. Local mint authority remains present; the local fixture does not represent final production governance. These fields come from selected public observations in pool-verification.json and swap-verification.json; no runtime backend or new hosting service was added. This update is packaged locally and requires a new static upload to the existing Cloudflare Worker.
+
+
+Public Devnet milestone: verified mint and 10,000-token issuance are now included in the report. The build accepts a public Devnet mint only when its verification snapshot matches the deployment address, decimals, exact supply and issuance signature. It renders the Devnet mint in the public explorer link and enables read-only getTokenSupply on explicit consultation. Mint authority is retained; metadata and public pool are still pending. Mainnet remains unlaunched.

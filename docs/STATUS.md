@@ -1,6 +1,6 @@
 # Implementation and acceptance status
 
-Observed 2026-12-15. This is a local implementation, not a successful token launch.
+Observed 2026-12-15. The public Devnet mint and initial issuance are verified. Metadata, mint-authority revocation and public pool creation remain pending; there is no Mainnet launch.
 
 ## Completed locally
 
@@ -21,15 +21,17 @@ Observed 2026-12-15. This is a local implementation, not a successful token laun
 
 Localnet now has an actual classic SPL mint, exact 10,000-token issuance and successful idempotency checks. It received 100 local SOL. See [LOCALNET.md](LOCALNET.md) and deployments/localnet/verification.json. This is not a public Devnet launch. Mint authority remains present and metadata is pending. The local CPMM pool was created with 1,000 VUNIT + 100 MOCK-USDC; 9,000 VUNIT and the founder LP position were verified. See pool-verification.json and swap-verification.json under deployments/localnet.
 
-## Not yet verified on public networks
+## Public Devnet verification
 
-No token mint, metadata account, pool, LP receipt, fixed-supply revocation or final 9,000/1,000 distribution has been deployed/verified on public Devnet or Mainnet. There are no launch transaction signatures. The technical wallet is 8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc and its last queried SOL balance was zero.
+The user funded the technical wallet with 5 test SOL. Mint `HLurmfCZN1vqZoU48mEganGKSFyoXjdDRH9YRycxvm8t` was created with nine decimals and no freeze authority. Exactly 10,000 tokens were issued to the technical founder ATA. Transaction success, mint data and the founder balance were independently read back from the public Devnet RPC. Evidence: deployments/devnet/verification.json.
 
-The official RPC requestAirdrop returned HTTP 410: "The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com". Fund only test SOL through that website, then rerun wallet:fund/balances and the sequence in DEPLOYMENT.md. 100 Circle test USDC are also needed for the exact requested pool. Local arithmetic/browser fixtures do not substitute for Devnet integration acceptance.
+Mint authority remains present, so fixed-supply governance is not yet finalized. Public metadata and pool creation are pending, and no LP tokens have been created on Devnet. No Mainnet transaction was sent.
+
+Earlier funding errors are retained as historical diagnostics. The incoming 5 SOL solved the initial fee-funding block; the local PoW/faucet investigation is no longer needed for this issuance. 100 Circle test USDC are still required for the planned public pool.
 
 ## Inputs and decisions pending
 
-- Test SOL funding; then test USDC funding.
+- 100 test USDC for the planned public Devnet pool.
 - Founder-provided final logo, final public metadata JSON/image URI and selected durable-storage provider.
 - Production Phantom public address received and validated: DHhBa78v4yTxK2VPHUHRJPsjRWPBWSUkWgP9uMGWAPJQ. No private key or recovery phrase was requested.
 - Explicit irreversible-revocation approval, even on Devnet.

@@ -1,0 +1,20 @@
+{
+  "network": "devnet",
+  "observedAt": "2026-12-15T16:02:32.585Z",
+  "mint": "HLurmfCZN1vqZoU48mEganGKSFyoXjdDRH9YRycxvm8t",
+  "founder": "8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc",
+  "ata": "DdhrSc5UqerKANhTU8W2Shus1fiwgvSdyy9SFFeLZBcP",
+  "supplyBaseUnits": "10000000000000",
+  "supplyTokens": "10000",
+  "founderBalanceBaseUnits": "10000000000000",
+  "decimals": 9,
+  "mintAuthority": "8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc",
+  "freezeAuthority": null,
+  "fixedSupply": false,
+  "metadataVerified": false,
+  "pool": null,
+  "transactions": {
+    "token:create": "ZdzzkpsF1Mmdmu1F7DrtFvKgyus2v4vbVJYCEBXF3as12j2PTDRkTbkz5Tnmr8w8RVZiuVaYJwMdvmjWQKP9xd2",
+    "token:mint": "4jokyatHuZi4JS2xzMU9WMMeLBoFsZ2UVNSk9ogEYsGEoWbz575eJ4LxMPWy2Ni1uNx5CSRWrceETjG3a4xWTN3e"
+  }
+}

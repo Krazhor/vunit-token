@@ -1,5 +1,9 @@
 {
   "network": "devnet",
-  "transactions": {},
-  "founder": "8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc"
+  "transactions": {
+    "token:create": "ZdzzkpsF1Mmdmu1F7DrtFvKgyus2v4vbVJYCEBXF3as12j2PTDRkTbkz5Tnmr8w8RVZiuVaYJwMdvmjWQKP9xd2",
+    "token:mint": "4jokyatHuZi4JS2xzMU9WMMeLBoFsZ2UVNSk9ogEYsGEoWbz575eJ4LxMPWy2Ni1uNx5CSRWrceETjG3a4xWTN3e"
+  },
+  "founder": "8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc",
+  "mint": "HLurmfCZN1vqZoU48mEganGKSFyoXjdDRH9YRycxvm8t"
 }

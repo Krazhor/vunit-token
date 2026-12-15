@@ -1,7 +1,7 @@
 {
   "network": "devnet",
   "founder": "8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc",
-  "solLamports": 0,
-  "usdc": "0",
-  "observedAt": "2026-12-15T15:30:12.481Z"
+  "solLamports": 4998689775,
+  "vunit": "10000000000000",
+  "usdc": "0"
 }

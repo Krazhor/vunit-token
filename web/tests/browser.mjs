@@ -17,14 +17,15 @@ try{
  const response=await page.goto('http://127.0.0.1:8791/');assert.equal(response.status(),200);
  assert.match(await page.title(),/Venezuela Unida/);
  assert.equal(await page.locator('h1').count(),1);
- assert(await page.getByText('Todavía no creada',{exact:true}).isVisible());
+ await page.waitForFunction(()=>!document.querySelector('#devnet-refresh').disabled);
+ assert(await page.locator('#devnet-mint').isVisible());
  await page.keyboard.press('Tab');assert.equal(await page.locator('.skip').evaluate(el=>el===document.activeElement),true);
  await page.locator('#amount').fill('9000');await page.locator('#calculator button').click();assert.equal(await page.locator('#result').textContent(),'90,00 USDC');
  assert.match(await page.locator('#impact').textContent(),/900,00 USDC nominales/);
  await page.locator('#amount').fill('-1');await page.locator('#calculator button').click();assert.equal(await page.locator('#amount').evaluate(el=>el.validity.valid),false);assert.equal(await page.locator('#result').textContent(),'90,00 USDC');
  await page.locator('#amount').fill('100');await page.locator('#calculator button').click();
- const question=page.getByText('¿Ya se puede comprar VUNIT?',{exact:true});await question.click();assert(await page.getByText('No. Este proyecto todavía no tiene un mint ni un pool verificados en redes públicas.',{exact:false}).isVisible());
- const config=await(await page.request.get('http://127.0.0.1:8791/token.json')).json();assert.equal(config.mint,null);assert.equal(config.baseSupply,'10000000000000');assert.equal(config.containsLiveChainData,false);
+ const question=page.getByText('¿Ya se puede comprar VUNIT?',{exact:true});await question.click();assert(await page.getByText('Esta página no ofrece una venta.',{exact:false}).isVisible());
+ const config=await(await page.request.get('http://127.0.0.1:8791/token.json')).json();const networks=await(await page.request.get('http://127.0.0.1:8791/network-status.json')).json();assert.equal(config.mint,networks.devnet.mint);assert.equal(config.baseSupply,'10000000000000');assert.equal(config.containsLiveChainData,false);
  assert.equal((await page.request.get('http://127.0.0.1:8791/.secrets/devnet/wallet.json')).status(),404);
  assert.equal((await page.request.get('http://127.0.0.1:8791/.env')).status(),404);
  assert.equal((await page.request.get('http://127.0.0.1:8791/signer/')).status(),404);
@@ -63,14 +64,15 @@ try{
   const request=JSON.parse(route.request().postData());calls.push(request.method);
   if(mode==='rate-limit'){await route.fulfill({status:429,body:'Rate limited'});return;}
   if(mode==='network-error'){await route.abort('failed');return;}
-  const result=request.method==='getGenesisHash'?(mode==='wrong-network'?'mainnet-fixture':'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG'):{context:{slot:123},value:mode==='invalid-balance'?-1:mode==='zero'?0:500000000};
+  const result=request.method==='getTokenSupply'?{context:{slot:123},value:{amount:'10000000000000',decimals:9,uiAmount:10000,uiAmountString:'10000'}}:request.method==='getGenesisHash'?(mode==='wrong-network'?'mainnet-fixture':'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG'):{context:{slot:123},value:mode==='invalid-balance'?-1:mode==='zero'?0:500000000};
   await route.fulfill({json:{jsonrpc:'2.0',id:request.id,result}});
  });
  assert.equal(calls.length,0);
  await page.locator('#devnet-refresh').click();
  await page.waitForFunction(()=>document.querySelector('#testing-status').dataset.state==='success');
  assert.equal(await page.locator('#devnet-balance').textContent(),'0,5 SOL de Devnet');
- assert.deepEqual(calls,['getGenesisHash','getBalance']);
+ assert.deepEqual(calls,networks.devnet.mint?['getGenesisHash','getBalance','getTokenSupply']:['getGenesisHash','getBalance']);
+ if(networks.devnet.mint)assert.equal(await page.locator('#devnet-supply').textContent(),'10.000 VUNIT');
  assert.match(await page.locator('#devnet-explorer').getAttribute('href'),/cluster=devnet/);
  await page.setViewportSize({width:1440,height:1000});
  await page.locator('#pruebas').screenshot({path:resolve(root,'web/docs/validation/testing-devnet-desktop.png')});
@@ -86,7 +88,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#testing-status').dataset.state==='success');
  assert.equal(await page.locator('#devnet-balance').textContent(),'0 SOL de Devnet');
  assert.match(await page.locator('#testing-status').textContent(),/no tiene SOL/);
- assert(calls.every(method=>['getGenesisHash','getBalance'].includes(method)));
+ assert(calls.every(method=>['getGenesisHash','getBalance','getTokenSupply'].includes(method)));
  assert.equal(await page.locator('button').filter({hasText:/firmar|airdrop|mint/i}).count(),0);
  assert.deepEqual(errors,[]);
 
