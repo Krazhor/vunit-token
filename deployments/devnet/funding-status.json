@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-12-15T15:30:12.481Z",
+  "network": "devnet",
+  "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "wallet": "8Sn2RQW9T3wTPYLMjUgZ4Jt9fH6c8kwrhXvMuKDXRMWc",
+  "balanceLamports": 0,
+  "rpcAirdrop": {
+    "success": false,
+    "error": "410 Gone:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 410, \"message\":\"The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com\"}, \"id\": \"2e6d7cde-2859-460c-a191-790d3bce0a74\" } \r\n"
+  },
+  "proofOfWork": {
+    "crate": "devnet-pow",
+    "version": "0.1.4",
+    "installation": "success with scoped Rust 1.75.0 and original lockfile",
+    "bootstrap": "Source attempts RPC airdrop when payer balance is below 5000 lamports; RPC funding is currently unavailable",
+    "binary": "/root/.local/share/vunit-tools/bin/devnet-pow",
+    "command": "mine -d 3 --reward 0.02 --no-infer -t 5000000000",
+    "run": "failed while trying bootstrap RPC airdrop for empty payer",
+    "log": "airdrop request failed. This can happen when the rate limit is reached.",
+    "faucet": {
+      "address": "6yvwhesLJeE8fNWviosRoUtBP3VFUXE7SEhSP9fFRJ3Z",
+      "difficulty": 3,
+      "rewardSOL": 0.02,
+      "observedBalanceLamports": 0
+    }
+  },
+  "nextStep": "The technical wallet still needs initial test SOL. CLI RPC funding and PoW bootstrap were already verified unavailable. Token creation must wait for funding; local SOL cannot fund public Devnet.",
+  "mainnetTransactionsSent": false,
+  "localnetAlternative": "Successful separate local validator; 100 local SOL funded and 10000 VUNIT minted. See deployments/localnet/verification.json."
+}

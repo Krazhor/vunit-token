@@ -1,0 +1,225 @@
+{
+  "observedAt": "2026-12-15T14:07:42.603Z",
+  "source": "DEX Screener public search API; coverage is not exhaustive",
+  "results": [
+    {
+      "query": "VUNIT",
+      "pairs": []
+    },
+    {
+      "query": "Venezuela Unida",
+      "pairs": [
+        {
+          "chain": "base",
+          "pair": "0x143ad48f4da73b41f48e363568995518b81673a0fbeaed79858fac7187a89d63",
+          "base": {
+            "address": "0x88306B95e809a5Ac3593666C2330Fb8188b67333",
+            "name": "U.S OIL RESERVE OF VENEZUELA",
+            "symbol": "U.S OIL RESERVE OF VENEZUELA"
+          },
+          "quote": {
+            "address": "0x0000000000000000000000000000000000000000",
+            "name": "Ether",
+            "symbol": "ETH"
+          },
+          "url": "https://dexscreener.com/base/0x143ad48f4da73b41f48e363568995518b81673a0fbeaed79858fac7187a89d63"
+        },
+        {
+          "chain": "base",
+          "pair": "0xa1e8457a4243251d4d6e054444d161dd7a3761217e551d63231ef393b3b8781f",
+          "base": {
+            "address": "0x53e3ac9D455641A0214FD4D68909c16663438071",
+            "name": "U.S. Oil Reserve Of Venezuela",
+            "symbol": "USROV"
+          },
+          "quote": {
+            "address": "0x0000000000000000000000000000000000000000",
+            "name": "Ether",
+            "symbol": "ETH"
+          },
+          "url": "https://dexscreener.com/base/0xa1e8457a4243251d4d6e054444d161dd7a3761217e551d63231ef393b3b8781f"
+        },
+        {
+          "chain": "solana",
+          "pair": "DWT9HhEcrKc3egRaHfgXcMtQivrKdQH8rF86k44k2WUP",
+          "base": {
+            "address": "2gGdYqS9wYc3QfEdsp722VXPbx2uB7Dn1o5K9zfZneis",
+            "name": "Venezuela Libre",
+            "symbol": "00"
+          },
+          "quote": {
+            "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "name": "USD Coin",
+            "symbol": "USDC"
+          },
+          "url": "https://dexscreener.com/solana/dwt9hhecrkc3egrahfgxcmtqivrkdqh8rf86k44k2wup"
+        },
+        {
+          "chain": "base",
+          "pair": "0xc0af24208d457d36a4e0daf1346ecb286b5395c48954395f2b7b2c51862dcdc0",
+          "base": {
+            "address": "0x168B7477d0375E7846d08A67776700F4209808E6",
+            "name": "Venezuelan Bolivar Digital",
+            "symbol": "VBOD"
+          },
+          "quote": {
+            "address": "0x0000000000000000000000000000000000000000",
+            "name": "Ether",
+            "symbol": "ETH"
+          },
+          "url": "https://dexscreener.com/base/0xc0af24208d457d36a4e0daf1346ecb286b5395c48954395f2b7b2c51862dcdc0"
+        },
+        {
+          "chain": "solana",
+          "pair": "4mkumqyRRvGGyM4nR8zUPcbWGi7C3rrg8BM6vK5v2eMy",
+          "base": {
+            "address": "8fNo9YCf1zhM86jYnboGofvtM2swtW4ZySgdPiaCcyrV",
+            "name": "Venezuelan Gold Farmers",
+            "symbol": "VENNYS"
+          },
+          "quote": {
+            "address": "HTmQz7My6MehV7bjhJ6jde8nDND1yvsz68d24LP7YgUQ",
+            "name": "RuneScape Gold",
+            "symbol": "GP"
+          },
+          "url": "https://dexscreener.com/solana/4mkumqyrrvggym4nr8zupcbwgi7c3rrg8bm6vk5v2emy"
+        },
+        {
+          "chain": "solana",
+          "pair": "GAcBoUupyLC4Btixf3TADKNXfFJbpDymKkW8erVxziCk",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL"
+          },
+          "url": "https://dexscreener.com/solana/gacbouupylc4btixf3tadknxffjbpdymkkw8ervxzick"
+        },
+        {
+          "chain": "solana",
+          "pair": "569ud3ixewSpGbUuPmwEcTLKUnUwEgn2dQ6zX4ZQYCs2",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+            "name": "Coinbase Wrapped BTC",
+            "symbol": "cbBTC"
+          },
+          "url": "https://dexscreener.com/solana/569ud3ixewspgbuupmwectlkunuwegn2dq6zx4zqycs2"
+        },
+        {
+          "chain": "solana",
+          "pair": "EQm9Aj3maDA8Ti8fwiaW26tU21EE5ERwK9fa9ym781x",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "91D9BXEGYsqjPGWNmzhSesvnz76L8nz4pSTY4FY6surg",
+            "name": "OLIO",
+            "symbol": "OIL"
+          },
+          "url": "https://dexscreener.com/solana/eqm9aj3mada8ti8fwiaw26tu21ee5erwk9fa9ym781x"
+        },
+        {
+          "chain": "solana",
+          "pair": "3YmmZXt4GxsZ1y9p7KVsEqJgVi6JvNcSoeCSP7kgSLLF",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "GoLDppdjB1vDTPSGxyMJFqdnj134yH6Prg9eqsGDiw6A",
+            "name": "GOLD",
+            "symbol": "GOLD"
+          },
+          "url": "https://dexscreener.com/solana/3ymmzxt4gxsz1y9p7kvseqjgvi6jvncsoecsp7kgsllf"
+        },
+        {
+          "chain": "solana",
+          "pair": "4xFbp9iJhA3UqEiCqNAK2XPPUN578gr4ABnf8w48cFx1",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "name": "Meteora",
+            "symbol": "MET"
+          },
+          "url": "https://dexscreener.com/solana/4xfbp9ijha3uqeicqnak2xppun578gr4abnf8w48cfx1"
+        },
+        {
+          "chain": "solana",
+          "pair": "GJqCtL9YtJv6YKjoiswdb724HBnMPur4BpobwzUsi1HV",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "name": "Raydium",
+            "symbol": "RAY"
+          },
+          "url": "https://dexscreener.com/solana/gjqctl9ytjv6ykjoiswdb724hbnmpur4bpobwzusi1hv"
+        },
+        {
+          "chain": "solana",
+          "pair": "6UJTjK6wjQRu3Bj7c1zQ2mQojttca1wPeu9nDimgMY1v",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+            "name": "USDT",
+            "symbol": "USDT"
+          },
+          "url": "https://dexscreener.com/solana/6ujtjk6wjqru3bj7c1zq2mqojttca1wpeu9ndimgmy1v"
+        },
+        {
+          "chain": "solana",
+          "pair": "64Z9GknBJHDFWLPG7VTndUGZMQDByFuEDA29xuYTwEcC",
+          "base": {
+            "address": "G36W27rVns2VDSSXULbFsGvDbPnnHa1uhS922xhnXrj2",
+            "name": "Venezuela Perception Index",
+            "symbol": "VPI"
+          },
+          "quote": {
+            "address": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+            "name": "EURC",
+            "symbol": "EURC"
+          },
+          "url": "https://dexscreener.com/solana/64z9gknbjhdfwlpg7vtndugzmqdbyfueda29xuytwecc"
+        },
+        {
+          "chain": "solana",
+          "pair": "GUF8vmrbUfAceZdUR8uoWkn5s5nk9xWsrMX23tSrrPwG",
+          "base": {
+            "address": "68KTR58LRooE7mHFgunidaF51Bw9mXRqgjJzz638pump",
+            "name": "GTA 6 Intel",
+            "symbol": "GTA 6"
+          },
+          "quote": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL"
+          },
+          "url": "https://dexscreener.com/solana/guf8vmrbufacezdur8uowkn5s5nk9xwsrmx23tsrrpwg"
+        }
+      ]
+    }
+  ]
+}

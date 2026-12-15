@@ -1,0 +1,13 @@
+import { Connection } from '@solana/web3.js';
+import { existsSync,readFileSync,writeFileSync,mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const root=resolve(import.meta.dirname,'..');
+const rpcUrl=process.env.LOCALNET_RPC_URL||'http://127.0.0.1:8899';
+if(!['127.0.0.1','localhost','[::1]'].includes(new URL(rpcUrl).hostname))throw Error('Localnet RPC must use loopback');
+const connection=new Connection(rpcUrl,'confirmed');
+const genesisHash=await connection.getGenesisHash();
+if(['EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG','5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d'].includes(genesisHash))throw Error('Refusing to label a public network as localnet');
+const file=resolve(root,'deployments/localnet/genesis.json');mkdirSync(resolve(root,'deployments/localnet'),{recursive:true});
+if(existsSync(file)&&JSON.parse(readFileSync(file,'utf8')).genesisHash!==genesisHash)throw Error('Local ledger changed. Archive local deployment state before explicitly reinitializing.');
+writeFileSync(file,JSON.stringify({network:'localnet',rpcUrl,genesisHash,clonedProgramsSource:'devnet',observedAt:new Date().toISOString()},null,2)+'\n');
+console.log('Pinned local validator genesis:',genesisHash);

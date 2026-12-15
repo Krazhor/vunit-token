@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Transaction, VersionedTransaction } from '@solana/web3.js';
+import { AccountLayout, getAccount, getAssociatedTokenAddressSync } from '@solana/spl-token';
+import { CurveCalculator, TxVersion } from '@raydium-io/raydium-sdk-v2';
+import BN from 'bn.js';
+import { network, assertNetwork, connection, owner, key, mintAddress, config, root, print } from '../src/runtime.js';
+import { poolData } from '../src/pool.js';
+import { quote } from '../src/math.js';
+if (network !== 'localnet') throw new Error('This simulation is restricted to the isolated local validator');
+await assertNetwork();
+const { raydium, rpcData, poolInfo, poolKeys } = await poolData();
+assert.equal(rpcData.enableCreatorFee, false);
+const cfg = rpcData.configInfo!;
+const vunitIsA = poolInfo.mintA.address === mintAddress().toBase58();
+const x = vunitIsA ? rpcData.baseReserve : rpcData.quoteReserve;
+const y = vunitIsA ? rpcData.quoteReserve : rpcData.baseReserve;
+const cases = [{ direction: 'buy', input: new BN('1000000'), reserveIn: y, reserveOut: x }, { direction: 'sell', input: new BN('100000000000'), reserveIn: x, reserveOut: y }];
+const comparisons = cases.map(c => {
+ const sdk = CurveCalculator.swapBaseInput(c.input, c.reserveIn, c.reserveOut, cfg.tradeFeeRate, new BN(0), cfg.protocolFeeRate, cfg.fundFeeRate, true);
+ const reference = quote(BigInt(c.input.toString()), BigInt(c.reserveIn.toString()), BigInt(c.reserveOut.toString()), BigInt(cfg.tradeFeeRate.toString()), 50n);
+ assert.equal(sdk.outputAmount.toString(), reference.output.toString()); assert.equal(sdk.tradeFee.toString(), reference.fee.toString());
+ return { direction: c.direction, inputBaseUnits: c.input.toString(), outputBaseUnits: sdk.outputAmount.toString(), tradeFeeBaseUnits: sdk.tradeFee.toString(), minimumOutputBaseUnits: reference.minimumOutput.toString(), sdkMatchesReference: true };
+});
+const sell = CurveCalculator.swapBaseInput(cases[1].input, x, y, cfg.tradeFeeRate, new BN(0), cfg.protocolFeeRate, cfg.fundFeeRate, true);
+const built = await raydium.cpmm.swap({ poolInfo, poolKeys, inputAmount: cases[1].input, swapResult: sell, baseIn: vunitIsA, slippage: 0.005, txVersion: TxVersion.LEGACY });
+assert(built.transaction instanceof Transaction);
+const tx = built.transaction; tx.feePayer = owner(); tx.recentBlockhash = (await connection.getLatestBlockhash()).blockhash; tx.partialSign(key('wallet'));
+const versioned = new VersionedTransaction(tx.compileMessage()); versioned.signatures = tx.signatures.map(s => s.signature!);
+const baseAta = getAssociatedTokenAddressSync(mintAddress(), owner());
+const quoteAta = getAssociatedTokenAddressSync(new (await import('@solana/web3.js')).PublicKey(config.usdcMint), owner());
+const beforeBase = (await getAccount(connection, baseAta)).amount, beforeQuote = (await getAccount(connection, quoteAta)).amount;
+const simulation = await connection.simulateTransaction(versioned, { sigVerify: true, accounts: { encoding: 'base64', addresses: [baseAta.toBase58(), quoteAta.toBase58()] } });
+assert.equal(simulation.value.err, null, simulation.value.logs?.join('\n'));
+const [postBase, postQuote] = simulation.value.accounts!.map(a => AccountLayout.decode(Buffer.from(a!.data[0], 'base64')).amount);
+assert.equal(beforeBase - postBase, 100_000_000_000n); assert.equal(postQuote - beforeQuote, BigInt(sell.outputAmount.toString()));
+assert.equal((await getAccount(connection, baseAta)).amount, beforeBase); assert.equal((await getAccount(connection, quoteAta)).amount, beforeQuote);
+const report = { network, observedAt: new Date().toISOString(), pool: poolInfo.id, mathematicalQuotes: comparisons,
+ runtimeSellSimulation: { inputVunit: '100', outputMockUsdcBaseUnits: sell.outputAmount.toString(), computeUnits: simulation.value.unitsConsumed, succeeded: true, actualBalancesUnchanged: true },
+ broadcast: false, note: 'Buy and sell quotes match the official SDK. A sell transaction was signed locally and simulated against the cloned CPMM program without broadcasting. Mock USDC is not Circle-issued.' };
+writeFileSync(resolve(root, 'deployments/localnet/swap-verification.json'), JSON.stringify(report, null, 2) + '\n'); print(report);

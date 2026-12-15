@@ -1,0 +1,7 @@
+{
+  "network": "localnet",
+  "rpcUrl": "http://127.0.0.1:8899",
+  "genesisHash": "Bg6XjYdKNpy9G9mPCgTL5f9JbjabTF2WHSvbTxvfFZ5r",
+  "clonedProgramsSource": "devnet",
+  "observedAt": "2026-12-15T14:40:58.366Z"
+}

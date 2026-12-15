@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-12-15T14:11:20.031Z",
+  "rows": [
+    {
+      "network": "devnet",
+      "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+      "programs": {
+        "tokenProgramId": {
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "executable": true,
+          "owner": "BPFLoaderUpgradeab1e11111111111111111111111"
+        },
+        "metadataProgramId": {
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+          "executable": true,
+          "owner": "BPFLoaderUpgradeab1e11111111111111111111111"
+        },
+        "cpmmProgramId": {
+          "address": "DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb",
+          "executable": true,
+          "owner": "BPFLoaderUpgradeab1e11111111111111111111111"
+        }
+      },
+      "usdc": {
+        "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+        "decimals": 6,
+        "initialized": true
+      }
+    },
+    {
+      "network": "mainnet",
+      "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+      "programs": {
+        "tokenProgramId": {
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "executable": true,
+          "owner": "BPFLoaderUpgradeab1e11111111111111111111111"
+        },
+        "metadataProgramId": {
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+          "executable": true,
+          "owner": "BPFLoaderUpgradeab1e11111111111111111111111"
+        },
+        "cpmmProgramId": {
+          "address": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+          "executable": true,
+          "owner": "BPFLoaderUpgradeab1e11111111111111111111111"
+        }
+      },
+      "usdc": {
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "decimals": 6,
+        "initialized": true
+      }
+    }
+  ]
+}

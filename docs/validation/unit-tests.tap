@@ -1,0 +1,74 @@
+
+> vunit-token@1.0.0 test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: supply and allocation are exact base units
+ok 1 - supply and allocation are exact base units
+  ---
+  duration_ms: 0.649026
+  ...
+# Subtest: decimal parsing preserves one base unit and large integers
+ok 2 - decimal parsing preserves one base unit and large integers
+  ---
+  duration_ms: 0.127923
+  ...
+# Subtest: reject rounding, signs, NaN, exponents, and malformed decimals
+ok 3 - reject rounding, signs, NaN, exponents, and malformed decimals
+  ---
+  duration_ms: 0.273075
+  ...
+# Subtest: initial marginal price equals 0.10 USDC exactly
+ok 4 - initial marginal price equals 0.10 USDC exactly
+  ---
+  duration_ms: 0.08024
+  ...
+# Subtest: small buy charges ceil fee and protects minimum output
+ok 5 - small buy charges ceil fee and protects minimum output
+  ---
+  duration_ms: 0.194478
+  ...
+# Subtest: product does not decrease when trade fee remains in reserve
+ok 6 - product does not decrease when trade fee remains in reserve
+  ---
+  duration_ms: 0.097634
+  ...
+# Subtest: selling founder reserve cannot redeem its nominal spot valuation
+ok 7 - selling founder reserve cannot redeem its nominal spot valuation
+  ---
+  duration_ms: 0.083354
+  ...
+# Subtest: round trip cannot create value
+ok 8 - round trip cannot create value
+  ---
+  duration_ms: 0.075509
+  ...
+# Subtest: invalid quote domains fail closed
+ok 9 - invalid quote domains fail closed
+  ---
+  duration_ms: 0.174183
+  ...
+# Subtest: unknown networks cannot fall back to devnet
+ok 10 - unknown networks cannot fall back to devnet
+  ---
+  duration_ms: 0.60072
+  ...
+# Subtest: mainnet CLI mutation is rejected before RPC or secret access
+ok 11 - mainnet CLI mutation is rejected before RPC or secret access
+  ---
+  duration_ms: 6795.412533
+  ...
+# Subtest: configuration preserves project identity and disables unsupported mechanisms
+ok 12 - configuration preserves project identity and disables unsupported mechanisms
+  ---
+  duration_ms: 0.346716
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7063.096434

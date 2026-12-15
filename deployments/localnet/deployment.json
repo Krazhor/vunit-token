@@ -1,0 +1,16 @@
+{
+  "network": "localnet",
+  "transactions": {
+    "token:create": "o5aWauVt6nd6qmsmvLzBBv4od92KZPVkTELrNoMVpNSBJWaEBPS11LcnFjUdRiV9jZA4WiDMNTsfY7TZ7N4D3Th",
+    "token:mint": "3VwmCCq2SdJKZ4qFF8vVDArgGoatDyk2Z2JayVpNevkfj8iCuiqK1ueSyC8YvUgS4F8FUMAAFerf3QHUN9LYJLLV",
+    "wallet:fund": "2383Ui51L9tH7JvcLYTGPcDM6AyxyGo6niuURWweXCrNNXEbcgaUBTnnvTxzLAmsqPBTUXJpBhkB1F5t9k1RLRid",
+    "localnet:usdc:create": "3M8Dw2dfWN3yG2L7XCN84c5rjnYGAsKKzYeB7D8XxVk5Ukv3qAsQ1uum2fssiihFDYRXWBZKyjUQakDEKYTGxzVf",
+    "pool:create": "63pBqbWcnntAem7TMBiFmRHYpVTcaq2n39b5odpaJCzFZMEHxL7zoWwQcsz4mmh2Rz75nZ7W2Dc3hrfWg7aBcW27"
+  },
+  "founder": "7mLZ1enQDZWryDGqt5rfRTfg7g9tYKQWAoM6Tps9Z3FE",
+  "mint": "24TDiLM8dPp5xiJPqYvF6kQuUtk2Rp3yxfuY1ALNrXpr",
+  "testUsdcMint": "FhEo5L33WgHMXqd8qwSt4pT8wyCAdVWL7HQ5ZEzZMPwX",
+  "quoteAssetDisclosure": "MOCK-USDC: local test asset, not issued by Circle, no monetary value",
+  "pool": "F7fxrf1KzMFyUDNiKZVCEChJfT6TEhSULBFu4xxMtL5F",
+  "lpMint": "3LaZEgXS2Gh37LURM2DfFSGkSc6t5syTqcDmaRF569dX"
+}

@@ -1,0 +1,5 @@
+
+> vunit-token@1.0.0 test:browser
+> node tests/signer.browser.mjs
+
+Browser checks passed: empty state, missing Phantom, disabled signing, mobile reflow, mocked simulation and explicit approval gate. No signing call made.

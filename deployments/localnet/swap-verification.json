@@ -1,0 +1,32 @@
+{
+  "network": "localnet",
+  "observedAt": "2026-12-15T15:21:50.957Z",
+  "pool": "F7fxrf1KzMFyUDNiKZVCEChJfT6TEhSULBFu4xxMtL5F",
+  "mathematicalQuotes": [
+    {
+      "direction": "buy",
+      "inputBaseUnits": "1000000",
+      "outputBaseUnits": "9876482091",
+      "tradeFeeBaseUnits": "2500",
+      "minimumOutputBaseUnits": "9827099680",
+      "sdkMatchesReference": true
+    },
+    {
+      "direction": "sell",
+      "inputBaseUnits": "100000000000",
+      "outputBaseUnits": "9070243",
+      "tradeFeeBaseUnits": "250000000",
+      "minimumOutputBaseUnits": "9024891",
+      "sdkMatchesReference": true
+    }
+  ],
+  "runtimeSellSimulation": {
+    "inputVunit": "100",
+    "outputMockUsdcBaseUnits": "9070243",
+    "computeUnits": 21145,
+    "succeeded": true,
+    "actualBalancesUnchanged": true
+  },
+  "broadcast": false,
+  "note": "Buy and sell quotes match the official SDK. A sell transaction was signed locally and simulated against the cloned CPMM program without broadcasting. Mock USDC is not Circle-issued."
+}

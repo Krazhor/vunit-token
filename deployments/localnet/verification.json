@@ -1,0 +1,23 @@
+{
+  "network": "localnet",
+  "observedAt": "2026-12-15T15:22:53.083Z",
+  "mint": "24TDiLM8dPp5xiJPqYvF6kQuUtk2Rp3yxfuY1ALNrXpr",
+  "founder": "7mLZ1enQDZWryDGqt5rfRTfg7g9tYKQWAoM6Tps9Z3FE",
+  "ata": "DSffqpsN83KEq3cFGWdDeBG9ftRVd4DdNwNP4QKk9Fr3",
+  "supplyBaseUnits": "10000000000000",
+  "supplyTokens": "10000",
+  "founderBalanceBaseUnits": "9000000000000",
+  "decimals": 9,
+  "freezeAuthority": null,
+  "mintAuthority": "7mLZ1enQDZWryDGqt5rfRTfg7g9tYKQWAoM6Tps9Z3FE",
+  "fixedSupply": false,
+  "idempotencyVerified": true,
+  "transactions": {
+    "token:create": "o5aWauVt6nd6qmsmvLzBBv4od92KZPVkTELrNoMVpNSBJWaEBPS11LcnFjUdRiV9jZA4WiDMNTsfY7TZ7N4D3Th",
+    "token:mint": "3VwmCCq2SdJKZ4qFF8vVDArgGoatDyk2Z2JayVpNevkfj8iCuiqK1ueSyC8YvUgS4F8FUMAAFerf3QHUN9LYJLLV",
+    "wallet:fund": "2383Ui51L9tH7JvcLYTGPcDM6AyxyGo6niuURWweXCrNNXEbcgaUBTnnvTxzLAmsqPBTUXJpBhkB1F5t9k1RLRid",
+    "localnet:usdc:create": "3M8Dw2dfWN3yG2L7XCN84c5rjnYGAsKKzYeB7D8XxVk5Ukv3qAsQ1uum2fssiihFDYRXWBZKyjUQakDEKYTGxzVf",
+    "pool:create": "63pBqbWcnntAem7TMBiFmRHYpVTcaq2n39b5odpaJCzFZMEHxL7zoWwQcsz4mmh2Rz75nZ7W2Dc3hrfWg7aBcW27"
+  },
+  "note": "Local token and CPMM pool verified. Mock quote asset is not Circle USDC. Metadata and mint-authority revocation remain pending; no public deployment."
+}

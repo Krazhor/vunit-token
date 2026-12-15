@@ -1,0 +1,40 @@
+{
+  "network": "mainnet",
+  "observedAt": "2026-12-15T14:05:44.980Z",
+  "source": "Live RPC rent, base signature fee and Raydium fee config; account sizes from pinned SDK and official CPMM source",
+  "feeConfig": "D4FPEruKEHrG5TenZ2mpDGEfu1iUvTiqBxvpU8HLBvC2",
+  "lamports": {
+    "tokenMint": 540750,
+    "founderVunitAta": 754475,
+    "metadataMaximumAccountRentEstimate": 2078025,
+    "raydiumPoolCreation": 150000000,
+    "poolState": 1969875,
+    "observation4075Bytes": 10822725,
+    "lpMint": 540750,
+    "poolVaults": 1508950,
+    "founderLpAta": 754475,
+    "estimatedBaseNetworkFees": 30000,
+    "optionalFounderUsdcAta": 754475
+  },
+  "accountSizes": {
+    "mint": 82,
+    "tokenAccount": 165,
+    "metadata": 679,
+    "pool": 637,
+    "observation": 4075
+  },
+  "knownSubtotalSOL": 0.169000025,
+  "additionalCosts": [
+    "Final transaction simulation must confirm actual account allocation and network/priority fees",
+    "Persistent metadata/image storage provider quote pending final assets",
+    "No LP lock selected or authorized; lock cost excluded",
+    "Optional founder USDC ATA is excluded if it already exists"
+  ],
+  "liquidityUSDC": 100,
+  "solUsd": 56.28,
+  "knownSubtotalUSD": 9.511321407,
+  "knownSubtotalIncludingLiquidityUSD": 109.511321407,
+  "finalTotal": null,
+  "complete": false,
+  "note": "100 USDC alone is insufficient. Unknown costs are not zero. Refresh after final metadata and pool transaction simulation."
+}

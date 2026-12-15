@@ -1,0 +1,1 @@
+All technical documentation is English; user communication is Spanish. Never send mainnet transactions automatically. Never request Phantom secrets. Use integer token arithmetic. No airdrops, transfer taxes, hidden restrictions, or LP disposal. Keep secrets in .secrets with mode 0600. Test meaningful invariants.

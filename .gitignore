@@ -1,0 +1,19 @@
+node_modules/
+.env
+.secrets/
+dist/
+*.log
+
+web/dist/
+web/artifacts/
+
+.localnet/
+
+# Local settings, signing material and runtime diagnostics
+.env.*
+!.env.example
+*.pem
+*.key
+docs/environment.json
+deployments/*/prepared.json
+deployments/*/.operation-lock/

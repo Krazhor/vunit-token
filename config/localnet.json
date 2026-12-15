@@ -1,0 +1,11 @@
+{
+  "network": "localnet",
+  "usdcMint": null,
+  "usdcDecimals": 6,
+  "testAssetDisclosure": "Local mock USDC; not Circle-issued USDC. No financial value.",
+  "liquidityLock": "unlocked",
+  "feeConfigIndex": 0,
+  "tokenProgramId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "metadataProgramId": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+  "cpmmProgramId": "DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb"
+}
